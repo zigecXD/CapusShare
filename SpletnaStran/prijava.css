@@ -1,0 +1,159 @@
+/* ===== OSNOVA ===== */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f0f5ff;
+  color: #1e293b;
+}
+
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+/* ===== GLAVA ===== */
+.glava {
+  background-color: #1e3a8a;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.gumb-glava {
+  color: white;
+  border: 1px solid white;
+  padding: 8px 16px;
+  border-radius: 6px;
+}
+
+.gumb-glava:hover {
+  background-color: #2563eb;
+}
+
+/* ===== VSEBINA ===== */
+.vsebina {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 0 20px;
+  min-height: 70vh;
+}
+
+h1 {
+  text-align: center;
+  color: #1e3a8a;
+  margin-bottom: 5px;
+}
+
+.podnaslov {
+  text-align: center;
+  color: #64748b;
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+/* bel okvir z obrazcem */
+.okvir {
+  background-color: white;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.12);
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 12px;
+  margin-bottom: 5px;
+}
+
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+/* Zapomni si me levo, Pozabljeno geslo desno */
+.vrstica {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+/* ===== GUMBI ===== */
+.gumb {
+  display: block;
+  text-align: center;
+  background-color: #2563eb;
+  color: white;
+  padding: 10px;
+  border-radius: 6px;
+  margin-top: 20px;
+}
+
+.gumb:hover {
+  background-color: #1e3a8a;
+}
+
+.crta {
+  border-top: 1px solid #e2e8f0;
+  margin: 25px 0 15px 0;
+}
+
+.sredina {
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+  margin: 0 0 10px 0;
+}
+
+.gumb-mali {
+  display: block;
+  width: 150px;
+  margin: 0 auto;
+  text-align: center;
+  border: 2px solid #2563eb;
+  padding: 6px;
+  border-radius: 6px;
+}
+
+.gumb-brskaj {
+  display: block;
+  width: 200px;
+  margin: 25px auto 0 auto;
+  text-align: center;
+  background-color: white;
+  border: 2px solid #1e3a8a;
+  color: #1e3a8a;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.gumb-mali:hover,
+.gumb-brskaj:hover {
+  background-color: #dbeafe;
+}
+
+/* ===== NOGA ===== */
+.noga {
+  background-color: #1e3a8a;
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.noga a {
+  color: white;
+}
