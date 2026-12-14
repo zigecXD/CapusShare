@@ -1,0 +1,448 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f0f5ff;
+  color: #1e293b;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+h1, h2, h3 {
+  color: #1e3a8a;
+}
+
+.mali {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.sredina {
+  text-align: center;
+}
+
+.desno {
+  text-align: right;
+}
+
+.glava {
+  background-color: #1e3a8a;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.meni a,
+.profil,
+.gumb-glava {
+  color: white;
+  padding: 8px 14px;
+  border-radius: 6px;
+  margin-left: 5px;
+}
+
+.meni a:hover,
+.meni a.aktivno,
+.profil:hover,
+.profil.aktivno,
+.gumb-glava:hover {
+  background-color: #2563eb;
+}
+
+.profil,
+.gumb-glava {
+  border: 1px solid white;
+}
+
+.zvonec {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  line-height: 26px;
+  text-align: center;
+  border: 1px solid white;
+  border-radius: 50%;
+  color: white;
+  font-size: 13px;
+}
+
+.vsebina {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+  width: 100%;
+  box-sizing: border-box;
+  flex: 1;
+}
+
+.vrstica {
+  display: flex;
+  gap: 25px;
+}
+
+.dva {
+  display: flex;
+  gap: 10px;
+}
+
+.dva > * {
+  flex: 1;
+}
+
+.okvir {
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.10);
+}
+
+.naslov-vrstica {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 12px;
+  margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+textarea {
+  height: 110px;
+}
+
+.gumb {
+  display: inline-block;
+  text-align: center;
+  background-color: #2563eb;
+  color: white;
+  border: 2px solid #2563eb;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.gumb:hover {
+  background-color: #1e3a8a;
+  border-color: #1e3a8a;
+}
+
+.gumb.svetel {
+  background-color: white;
+  color: #2563eb;
+}
+
+.gumb.svetel:hover {
+  background-color: #dbeafe;
+}
+
+.gumb.polno {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.gumb:disabled {
+  opacity: 0.4;
+}
+
+.oznaka {
+  display: inline-block;
+  background-color: #dbeafe;
+  color: #1e3a8a;
+  font-size: 13px;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.slika {
+  background-color: #dbeafe;
+  color: #64748b;
+  height: 120px;
+  line-height: 120px;
+  text-align: center;
+  border-radius: 6px;
+}
+
+.slika.velika {
+  height: 300px;
+  line-height: 300px;
+  margin-bottom: 10px;
+}
+
+.slika.mala {
+  height: 70px;
+  line-height: 70px;
+}
+
+.prijava {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.prijava h1,
+.podnaslov {
+  text-align: center;
+}
+
+.podnaslov {
+  color: #64748b;
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+.zapomni {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+.crta {
+  border-top: 1px solid #e2e8f0;
+  margin: 25px 0 15px 0;
+}
+
+.gumb.mali {
+  display: block;
+  width: 150px;
+  margin: 10px auto 0 auto;
+}
+
+.gumb.brskaj {
+  display: block;
+  width: 200px;
+  margin: 25px auto 0 auto;
+}
+
+.iskanje {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.iskanje .gumb {
+  margin: 0;
+  padding: 8px 40px;
+}
+
+.filtri {
+  width: 230px;
+  align-self: flex-start;
+}
+
+.filtri h3 {
+  margin-top: 0;
+}
+
+.filtri p {
+  margin: 5px 0;
+}
+
+.oglasi {
+  flex: 1;
+}
+
+.oglasi h2 {
+  margin-top: 0;
+}
+
+.razvrsti {
+  width: 170px;
+}
+
+.mreza {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.oglas {
+  background-color: white;
+  border-radius: 10px;
+  padding: 15px;
+  width: 31%;
+  box-sizing: border-box;
+  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.10);
+}
+
+.oglas .oznaka {
+  margin-top: 10px;
+}
+
+.oglas h3 {
+  margin: 8px 0 0 0;
+  font-size: 17px;
+}
+
+.oglas p {
+  margin: 4px 0;
+}
+
+.oglas-spodaj {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.strani {
+  text-align: center;
+  color: #64748b;
+  word-spacing: 10px;
+}
+
+.polovica {
+  flex: 1;
+}
+
+.polovica h1 {
+  margin-top: 0;
+}
+
+.ocena {
+  padding: 12px 15px;
+}
+
+.ponudnik {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.ponudnik .gumb {
+  margin: 0;
+}
+
+.ponudnik-podatki {
+  flex: 1;
+}
+
+.avatar {
+  width: 45px;
+  height: 45px;
+  line-height: 45px;
+  text-align: center;
+  border-radius: 50%;
+  background-color: #1e3a8a;
+  color: white;
+  font-weight: bold;
+}
+
+.obrazec {
+  flex: 2;
+}
+
+.stranski {
+  flex: 1;
+  align-self: flex-start;
+}
+
+.stranski h3 {
+  margin-top: 0;
+}
+
+.nalaganje {
+  border: 2px dashed #93c5fd;
+  border-radius: 8px;
+  padding: 30px 10px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.gumbi-desno {
+  text-align: right;
+}
+
+.profil-stran {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.zavihki {
+  display: flex;
+  border-bottom: 1px solid #cbd5e1;
+  margin-bottom: 10px;
+}
+
+.zavihki a {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  color: #64748b;
+}
+
+.zavihki a.aktivno {
+  color: #1e3a8a;
+  font-weight: bold;
+  border-bottom: 3px solid #2563eb;
+}
+
+.moj-oglas {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.moj-oglas .slika.mala {
+  width: 100px;
+}
+
+.moj-oglas .gumb {
+  margin: 0;
+}
+
+.moj-podatki {
+  flex: 1;
+}
+
+.moj-podatki h3 {
+  margin: 0 0 5px 0;
+}
+
+.moj-podatki p {
+  margin: 5px 0 0 0;
+}
+
+.noga {
+  background-color: #1e3a8a;
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.noga a {
+  color: white;
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Objavi oglas – CampusShare</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="glava">
+    <a class="logo" href="domov.html">CampusShare</a>
+    <div class="meni">
+      <a href="domov.html">Domov</a>
+      <a href="domov.html#zapiski">Zapiski</a>
+      <a href="domov.html#oprema">Oprema</a>
+      <a href="objava.html" class="aktivno">Objavi oglas</a>
+    </div>
+    <div class="glava-desno">
+      <span class="zvonec">!</span>
+      <a class="profil" href="profil.html">Profil ▼</a>
+    </div>
+  </div>
+
+    <div class="vsebina">
+
+    <h1>Nov oglas</h1>
+    <p class="mali">Izpolni podatke o predmetu ali zapiskih, ki jih ponujaš.</p>
+
+    <div class="vrstica">
+
+      <div class="obrazec okvir">
+        <label>Vrsta oglasa</label>
+        <p>
+          <input type="radio" name="vrsta"> Prodaja
+          <input type="radio" name="vrsta" checked> Izposoja
+          <input type="radio" name="vrsta"> Zapiski
+        </p>
+
+        <label>Naslov oglasa</label>
+        <input type="text" placeholder="npr. Kalkulator TI-84 Plus">
+
+        <div class="dva">
+          <div>
+            <label>Fakulteta</label>
+            <select><option>Izberi</option><option>FERI</option><option>FE</option></select>
+          </div>
+          <div>
+            <label>Smer</label>
+            <select><option>Izberi</option><option>ITK VS</option></select>
+          </div>
+          <div>
+            <label>Predmet</label>
+            <select><option>Izberi</option><option>Matematika 1</option><option>OIKT</option></select>
+          </div>
+        </div>
+
+        <div class="dva">
+          <div>
+            <label>Cena (€)</label>
+            <input type="text" placeholder="0,00">
+          </div>
+          <div>
+            <label>Stanje</label>
+            <select><option>Izberi</option><option>Novo</option><option>Zelo dobro</option><option>Rabljeno</option></select>
+          </div>
+        </div>
+
+        <label>Opis</label>
+        <textarea placeholder="Opiši predmet ..."></textarea>
+
+        <div class="gumbi-desno">
+          <a class="gumb svetel" href="domov.html">Prekliči</a>
+          <a class="gumb" href="domov.html">Objavi</a>
+        </div>
+      </div>
+
+      <div class="stranski okvir">
+        <h3>Fotografije / datoteke</h3>
+        <div class="nalaganje">
+          <b>↑</b><br>
+          Povleci sem ali klikni<br>
+          <span class="mali">JPG, PNG ali PDF (zapiski)</span>
+        </div>
+        <div class="dva">
+          <div class="slika mala">1</div>
+          <div class="slika mala">2</div>
+          <div class="slika mala">3</div>
+        </div>
+        <h3>Nasvet</h3>
+        <p class="mali">Dodaj jasne fotografije in natančen opis stanja – tako hitreje najdeš kupca.</p>
+      </div>
+
+    </div>
+  </div>
+
+    <div class="noga">
+    <span>© 2026 CampusShare</span>
+    <span>
+      <a href="#">O nas</a> ·
+      <a href="#">Pogoji uporabe</a> ·
+      <a href="#">Kontakt</a>
+    </span>
+  </div>
+
+</body>
+</html>
