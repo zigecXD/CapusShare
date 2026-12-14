@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]        # samo veja main
     paths:
-      - '**.html'           # samo kadar se spremeni katerakoli HTML datoteka
+      - 'SpletnaStran/**'           # samo kadar se spremeni katerakoli HTML datoteka
   workflow_dispatch:        # gumb za ročni zagon (za prvo objavo)
 
 permissions:
