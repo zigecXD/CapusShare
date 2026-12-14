@@ -1,0 +1,289 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\babelprovide[import, main]{slovenian}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{slike/}}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{gray!10},
+  frame=single,
+  rulecolor=\color{gray!40},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true
+}
+
+\newcommand{\dat}[1]{\texttt{#1}}
+
+\begin{document}
+
+% ---------------------------------------------------------------
+\begin{titlepage}
+    \centering
+    \vspace*{3cm}
+    {\Large Informatika in tehnologije komuniciranja\par}
+    \vspace{1.5cm}
+    {\Huge\bfseries CampusShare\par}
+    \vspace{0.5cm}
+    {\Large Dokumentacija spletne strani\par}
+    \vfill
+    {\large Člani skupine: Alex Stropnik, Žiga Gračner\par}
+    \vspace{0.3cm}
+    {\large Smer študija: ITK VS\par}
+    \vspace{0.3cm}
+    {\large Študijsko leto 2026/2027\par}
+    \vspace{2cm}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ---------------------------------------------------------------
+\section{Opis spletne strani}
+
+CampusShare je spletna stran za študente slovenskih fakultet. Na njej lahko
+študenti delijo študijske zapiske ter prodajajo ali posojajo študijske
+pripomočke, kot so učbeniki, kalkulatorji in laboratorijska oprema. Tako
+lahko mlajši letniki poceni pridejo do gradiv, starejši letniki pa ponudijo
+stvari, ki jih ne potrebujejo več.
+
+Spletna stran je statični prototip (izdelan v HTML in CSS). Prikazuje videz
+in povezave med stranmi, podatki na straneh pa so vzorčni. Stran ima pet
+podstrani:
+
+\begin{itemize}[noitemsep]
+  \item \textbf{Prijava} -- vstopna stran, kjer se študent prijavi s
+        študentskim e-naslovom ali pa brska brez prijave,
+  \item \textbf{Domov} -- iskanje in filtriranje oglasov ter seznam
+        najnovejših oglasov,
+  \item \textbf{Oglas} -- podrobnosti izbranega oglasa, podatki o ponudniku
+        in pošiljanje zahtevka za izposojo,
+  \item \textbf{Objavi oglas} -- obrazec za nov oglas (prodaja, izposoja
+        ali zapiski),
+  \item \textbf{Profil} -- pregled lastnih oglasov z možnostjo urejanja in
+        brisanja.
+\end{itemize}
+
+% ---------------------------------------------------------------
+\section{Tehnični del}
+
+\subsection{Struktura projekta}
+
+Projekt je shranjen v repozitoriju GitHub
+\url{https://github.com/zigecXD/CapusShare}. Struktura map in datotek je
+naslednja:
+
+\begin{lstlisting}
+CapusShare/
+|-- index.html            prijavna stran (vstopna stran)
+|-- domov.html            domaca stran z oglasi in filtri
+|-- oglas.html            podrobnosti posameznega oglasa
+|-- objava.html           obrazec za objavo novega oglasa
+|-- profil.html           uporabniski profil (moji oglasi)
+|-- style.css             skupni slog za vse strani razen prijave
+|-- prijava.css           slog samo za prijavno stran
+|-- README.md             kratek opis repozitorija
+|-- FUNKCIONALNOSTI.md    seznam funkcionalnosti s prioritetami
+|-- WireFRAME/            zicni modeli strani (slika1-5.png)
+|-- CampusShare_LaTeX/    LaTeX dokument s pregledom obstojecih resitev
+|-- Dokumentacija/        ta dokumentacija (LaTeX in slike)
+`-- .github/workflows/
+    `-- deploy.yml        samodejna objava na GitHub Pages
+\end{lstlisting}
+
+Namen posameznih delov:
+
+\begin{itemize}
+  \item \textbf{HTML datoteke} v korenski mapi so strani spletne strani.
+        Datoteka \dat{index.html} je vstopna stran, zato se odpre prva, ko
+        obiščemo stran.
+  \item \textbf{\dat{style.css}} vsebuje skupne sloge (glava, noga, gumbi,
+        okvirji, kartice oglasov, obrazci), ki jih uporabljajo strani
+        \dat{domov}, \dat{oglas}, \dat{objava} in \dat{profil}.
+  \item \textbf{\dat{prijava.css}} vsebuje sloge samo za prijavno stran, ker
+        ima ta drugačno, poenostavljeno glavo brez glavnega menija.
+  \item \textbf{Mapa \dat{WireFRAME}} vsebuje žične modele (angl.\
+        \emph{wireframe}), po katerih smo izdelali strani.
+  \item \textbf{\dat{FUNKCIONALNOSTI.md}} opisuje funkcionalnosti aplikacije
+        (F01--F14) in njihove prioritete.
+  \item \textbf{\dat{.github/workflows/deploy.yml}} je GitHub Actions
+        potek dela, ki stran objavi na GitHub Pages.
+\end{itemize}
+
+\subsection{Opis posameznih strani in povezave med njimi}
+
+Vse strani razen prijave imajo enako glavo z logotipom, glavnim menijem
+(\emph{Domov}, \emph{Zapiski}, \emph{Oprema}, \emph{Objavi oglas}) in
+gumbom \emph{Profil}. Trenutno izbrani zavihek v meniju je označen z razredom
+\dat{aktivno}. Vse strani imajo enako nogo s povezavami
+\emph{O nas}, \emph{Pogoji uporabe} in \emph{Kontakt}.
+
+\begin{description}
+  \item[\dat{index.html} (Prijava)] Obrazec z e-naslovom, geslom in
+        možnostjo \emph{Zapomni si me}. Gumb \emph{Prijava} in gumb
+        \emph{Brskaj brez prijave} vodita na \dat{domov.html}.
+  \item[\dat{domov.html} (Domov)] Iskalno polje, levi stolpec s filtri
+        (fakulteta, smer, predmet, vrsta, cena) in mreža kartic z
+        oglasi. Gumb \emph{Poglej} na kartici vodi na \dat{oglas.html}.
+  \item[\dat{oglas.html} (Oglas)] Slike izdelka, naslov, cena, stanje,
+        opis, podatki o ponudniku z ocenami, izbira termina izposoje ter
+        gumba za zahtevek in seznam želja. Povezava \emph{Nazaj na
+        rezultate} vodi nazaj na \dat{domov.html}.
+  \item[\dat{objava.html} (Objavi oglas)] Obrazec z vrsto oglasa, naslovom,
+        fakulteto, smerjo, predmetom, ceno, stanjem in opisom ter polje za
+        nalaganje fotografij ali PDF zapiskov. Gumba \emph{Objavi} in
+        \emph{Prekliči} vodita na \dat{domov.html}.
+  \item[\dat{profil.html} (Profil)] Zavihki \emph{Moji oglasi},
+        \emph{Prejeti zahtevki} in \emph{Seznam želja}, seznam lastnih
+        oglasov ter gumb \emph{+ Nov oglas}, ki vodi na
+        \dat{objava.html}. Gumb \emph{Uredi} prav tako odpre
+        \dat{objava.html}.
+\end{description}
+
+Povezave med stranmi lahko povzamemo tako:
+
+\begin{lstlisting}
+index.html --(Prijava / Brskaj brez prijave)--> domov.html
+domov.html --(Poglej)--> oglas.html --(Nazaj)--> domov.html
+vsaka stran --(meni: Objavi oglas)--> objava.html
+vsaka stran --(Profil)--> profil.html --(+ Nov oglas / Uredi)--> objava.html
+vsaka stran --(logotip ali Domov)--> domov.html
+\end{lstlisting}
+
+\subsection{Uporabljene tehnologije in orodja}
+
+\begin{itemize}
+  \item \textbf{HTML5} -- struktura in vsebina strani,
+  \item \textbf{CSS3} -- oblikovanje (barve, razporeditev s
+        \emph{flexbox} in \emph{grid}, odzivnost),
+  \item \textbf{Git in GitHub} -- nadzor različic in skupno delo; vsak
+        sklop smo razvijali v svoji veji in ga združili prek
+        \emph{pull requesta},
+  \item \textbf{GitHub Actions in GitHub Pages} -- samodejna objava
+        spletne strani,
+  \item \textbf{Visual Studio Code} -- urejevalnik kode,
+  \item \textbf{\LaTeX} -- priprava dokumentacije,
+  \item orodje za žične modele -- izdelava skic strani v mapi
+        \dat{WireFRAME}.
+\end{itemize}
+
+\subsection{Prenos projekta in odpiranje strani}
+
+Spletna stran ne potrebuje strežnika ali namestitve dodatnih programov.
+Dovolj je spletni brskalnik.
+
+\paragraph{Način 1: z Gitom.}
+\begin{enumerate}[noitemsep]
+  \item Namestimo Git (\url{https://git-scm.com}).
+  \item Odpremo terminal in zaženemo ukaz:
+\begin{lstlisting}
+git clone https://github.com/zigecXD/CapusShare.git
+\end{lstlisting}
+  \item Odpremo novo mapo \dat{CapusShare}.
+  \item Dvokliknemo datoteko \dat{index.html}, ki se odpre v brskalniku.
+\end{enumerate}
+
+\paragraph{Način 2: brez Gita.}
+\begin{enumerate}[noitemsep]
+  \item Odpremo stran repozitorija na GitHubu.
+  \item Kliknemo zeleni gumb \emph{Code} in nato \emph{Download ZIP}.
+  \item Razširimo ZIP datoteko.
+  \item V razširjeni mapi dvokliknemo \dat{index.html}.
+\end{enumerate}
+
+% ---------------------------------------------------------------
+\section{Navodila za uporabo}
+
+\subsection{Uporaba spletne strani z vidika obiskovalca}
+
+\paragraph{Prijava.}
+Obiskovalec najprej pride na prijavno stran (slika~\ref{fig:prijava}).
+Vpiše študentski e-naslov in geslo ter klikne \emph{Prijava}. Če nima
+računa, lahko klikne \emph{Registriraj se}. Če želi stran samo pogledati,
+klikne \emph{Brskaj brez prijave}. V obeh primerih pride na domačo stran.
+
+\paragraph{Iskanje oglasov.}
+Na domači strani (slika~\ref{fig:domov}) obiskovalec v iskalno polje
+vpiše, kaj išče, na primer \emph{kalkulator}. Na levi strani lahko izbere
+filtre: fakulteto, smer, predmet, vrsto oglasa (zapiski, prodaja,
+izposoja) in razpon cene. Nato klikne \emph{Uporabi filtre}. Z gumbom
+\emph{Počisti} filtre ponastavi. Desno so prikazani oglasi, ki jih lahko
+razvrsti po datumu ali ceni. Na dnu se lahko premika med stranmi
+rezultatov.
+
+\paragraph{Ogled oglasa.}
+S klikom na \emph{Poglej} se odpre stran oglasa
+(slika~\ref{fig:oglas}). Tu obiskovalec vidi slike, ceno, stanje in opis
+predmeta ter podatke o ponudniku in njegove ocene. Ponudniku lahko piše
+prek gumba \emph{Klepet}. Pri izposoji izbere datum prevzema in vračila
+ter klikne \emph{Pošlji zahtevek za izposojo}. Oglas lahko shrani s
+klikom na \emph{Seznam želja} ali ga prijavi s klikom na \emph{Prijavi
+oglas}.
+
+\paragraph{Objava oglasa.}
+V meniju obiskovalec klikne \emph{Objavi oglas} (slika~\ref{fig:objava}).
+Izbere vrsto oglasa, vpiše naslov, izbere fakulteto, smer in predmet ter
+vpiše ceno, stanje in opis. Na desni doda fotografije ali PDF datoteko z
+zapiski. Oglas objavi z gumbom \emph{Objavi} ali prekliče z gumbom
+\emph{Prekliči}.
+
+\paragraph{Profil.}
+S klikom na \emph{Profil} v desnem zgornjem kotu se odpre stran z
+uporabnikovimi oglasi (slika~\ref{fig:profil}). Pri vsakem oglasu sta
+gumba \emph{Uredi} in \emph{Izbriši}. Oglasa, ki je trenutno izposojen,
+ni mogoče izbrisati, dokler gradivo ni vrnjeno. Prek zavihkov lahko
+uporabnik pogleda tudi prejete zahtevke in svoj seznam želja. Z gumbom
+\emph{+ Nov oglas} odpre obrazec za objavo.
+
+\subsection{Posnetki zaslona}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{index.png}
+  \caption{Prijavna stran (\dat{index.html}).}
+  \label{fig:prijava}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{domov.png}
+  \caption{Domača stran z iskanjem, filtri in oglasi (\dat{domov.html}).}
+  \label{fig:domov}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{oglas.png}
+  \caption{Stran posameznega oglasa (\dat{oglas.html}).}
+  \label{fig:oglas}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{objava.png}
+  \caption{Obrazec za objavo novega oglasa (\dat{objava.html}).}
+  \label{fig:objava}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{profil.png}
+  \caption{Uporabniški profil z lastnimi oglasi (\dat{profil.html}).}
+  \label{fig:profil}
+\end{figure}
+
+\end{document}
